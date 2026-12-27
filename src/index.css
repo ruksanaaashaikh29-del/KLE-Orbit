@@ -1,0 +1,381 @@
+@import "tailwindcss";
+
+@theme {
+  /* Stage 2 Approved Colour Palette */
+  --color-kle-navy: #102A56;
+  --color-kle-orange: #F97316;
+  --color-kle-light-blue: #EFF6FF;
+  --color-kle-white: #FFFFFF;
+  --color-kle-slate: #1E293B;
+  --color-kle-soft-grey: #F1F5F9;
+
+  /* Supporting accessible neutrals & interaction shades */
+  --color-kle-navy-hover: #0B1E3E;
+  --color-kle-orange-hover: #C2410C;
+  --color-kle-orange-tint: #FFF7ED;
+  --color-kle-orange-text: #9A3412;
+  --color-kle-muted: #475569;
+  --color-kle-border: #CBD5E1;
+  --color-kle-border-subtle: #E2E8F0;
+
+  /* Semantic state pairs (never hue-only; always paired with icon + text) */
+  --color-kle-success-bg: #F0FDF4;
+  --color-kle-success-text: #15803D;
+  --color-kle-success-border: #BBF7D0;
+  --color-kle-error-bg: #FEF2F2;
+  --color-kle-error-text: #B91C1C;
+  --color-kle-error-border: #FECACA;
+  --color-kle-warning-bg: #FFFBEB;
+  --color-kle-warning-text: #92400E;
+  --color-kle-warning-border: #FDE68A;
+
+  /* Approved Typography: Urbanist UI + Gilda Display accents (Poppins fallback) */
+  --font-sans: "Urbanist", "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Gilda Display", Georgia, "Times New Roman", serif;
+
+  /* Cinematic easing curves */
+  --kle-ease: cubic-bezier(0.22, 0.72, 0.2, 1);
+  --kle-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Radius & elevation tokens */
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-dialog: 0.875rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-kle-soft-grey);
+    color: var(--color-kle-slate);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-kle-soft-grey);
+    color: var(--color-kle-slate);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-kle-navy);
+    text-wrap: balance;
+  }
+
+  /* WCAG 2.2 AA visible keyboard focus indicator */
+  :focus-visible {
+    outline: 3px solid var(--color-kle-orange);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-kle-navy);
+  color: var(--color-kle-white);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0 0 8px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Cinematic Design System — Compositor-only motion (transform, opacity, clip-path) */
+@keyframes kle-mist-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes kle-caption-wipe {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kle-hero-kenburns {
+  from {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kle-cloud-drift-a {
+  0% {
+    transform: translate3d(-12%, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(8%, -2%, 0) scale(1.08);
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(-12%, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+}
+
+@keyframes kle-cloud-drift-b {
+  0% {
+    transform: translate3d(10%, 2%, 0) scale(1.04);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(-10%, -3%, 0) scale(0.96);
+    opacity: 0.56;
+  }
+  100% {
+    transform: translate3d(10%, 2%, 0) scale(1.04);
+    opacity: 0.34;
+  }
+}
+
+@keyframes kle-ring-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.42;
+  }
+}
+
+.kle-mist-caption {
+  animation: kle-mist-rise 820ms var(--kle-out) both;
+}
+
+.kle-caption-reveal {
+  animation: kle-caption-wipe 780ms var(--kle-ease) 120ms both;
+}
+
+.kle-hero-bg-active {
+  animation: kle-hero-kenburns 9000ms var(--kle-ease) both;
+}
+
+.kle-cloud-a {
+  background:
+    radial-gradient(ellipse 46% 36% at 24% 48%, rgba(239, 246, 255, 0.34), transparent 72%),
+    radial-gradient(ellipse 38% 30% at 62% 38%, rgba(255, 237, 213, 0.22), transparent 74%),
+    radial-gradient(ellipse 54% 42% at 84% 58%, rgba(191, 219, 254, 0.22), transparent 76%);
+  filter: blur(22px);
+  mix-blend-mode: screen;
+  animation: kle-cloud-drift-a 26s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.kle-cloud-b {
+  background:
+    radial-gradient(ellipse 42% 34% at 72% 46%, rgba(249, 115, 22, 0.18), transparent 74%),
+    radial-gradient(ellipse 50% 38% at 38% 66%, rgba(219, 234, 254, 0.28), transparent 76%),
+    radial-gradient(ellipse 34% 26% at 16% 32%, rgba(255, 255, 255, 0.18), transparent 72%);
+  filter: blur(28px);
+  mix-blend-mode: screen;
+  animation: kle-cloud-drift-b 34s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.kle-hero-ring {
+  animation: kle-ring-breathe 8s ease-in-out infinite;
+}
+
+.kle-hero-headline {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  background: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    rgba(255, 255, 255, 0.94) 52%,
+    rgba(219, 234, 254, 0.72) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(8, 21, 44, 0.45));
+}
+
+.kle-nav-link {
+  position: relative;
+}
+
+.kle-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-kle-orange);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms var(--kle-out);
+}
+
+.kle-nav-link:hover::after,
+.kle-nav-link[aria-current='page']::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.kle-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 620ms var(--kle-out),
+    transform 620ms var(--kle-out);
+}
+
+.kle-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Native View Transitions API (shared-element poster flight from card to detail) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--kle-out);
+}
+
+::view-transition-group(*) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--kle-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kle-mist-caption,
+  .kle-caption-reveal,
+  .kle-hero-bg-active,
+  .kle-cloud-a,
+  .kle-cloud-b,
+  .kle-hero-ring {
+    animation: none !important;
+  }
+  .kle-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .kle-hero-headline {
+    color: #FFFFFF;
+    background: none;
+    filter: none;
+  }
+}
+
+/* v4.0 AI Announcement LED Ticker (exact required tokens) */
+@keyframes kle-led-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes kle-logo-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.kle-led-bezel {
+  background-color: #120606;
+  border: 1px solid #3a1212;
+  box-shadow: 0 10px 28px rgba(18, 6, 6, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.kle-led-screen {
+  background-color: #2a0303;
+  background-image: radial-gradient(rgba(255, 42, 31, 0.14) 1px, transparent 1px);
+  background-size: 6px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.kle-led-text {
+  color: #ff2a1f;
+  text-shadow: 0 0 6px rgba(255, 42, 31, 0.72), 0 0 14px rgba(255, 42, 31, 0.36);
+}
+
+.kle-led-track {
+  display: flex;
+  width: max-content;
+  animation: kle-led-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.kle-led-viewport:hover .kle-led-track,
+.kle-led-track[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+.kle-logo-track {
+  display: flex;
+  width: max-content;
+  animation: kle-logo-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.kle-logo-viewport:hover .kle-logo-track,
+.kle-logo-track[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kle-led-track,
+  .kle-logo-track {
+    animation: none !important;
+    transform: none !important;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
